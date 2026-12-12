@@ -665,7 +665,7 @@ function renderPantry() {
                 <div>
 
                   <div class="pantry-item-number">
-                    ${item.number ? `No. ${item.number}` : "Extra"}
+                    ${item.number ? "Seasoning" : "Extra"}
                   </div>
 
                   <h3>
