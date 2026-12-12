@@ -268,3 +268,13 @@ renderProductGrid();
 renderPantry();
 
 handleOrderCompleteReturn();
+
+
+/* =========================================================
+   TOP BAR: value message on every page
+   ========================================================= */
+
+document.querySelectorAll(".topbar").forEach(bar => {
+  bar.textContent =
+    "2 oz bag = 2 store packets · 8 oz bulk bag ≈ 16 meals · Any 3 small bags $15 · Ships in California";
+});
