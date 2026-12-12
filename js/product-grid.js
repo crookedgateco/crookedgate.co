@@ -48,10 +48,7 @@ function renderProductGrid() {
         ];
 
 
-        const hasProductPage =
-          liveProductPages.includes(
-            product.id
-          );
+        const hasProductPage = true;
 
 
         const productImage =
