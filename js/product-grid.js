@@ -115,7 +115,7 @@ function renderProductGrid() {
                 class="view-product"
                 href="${product.url}"
               >
-                Explore No. ${product.number} →
+                Explore ${product.name} →
               </a>
 
             `
@@ -132,7 +132,7 @@ function renderProductGrid() {
             <div class="product-info">
 
               <div class="product-number">
-                No. ${product.number}
+                Family Recipe
               </div>
 
 
@@ -313,7 +313,7 @@ function handleProductAdd(button) {
 
 
   showToast(
-    `✓ No. ${product.number} ${product.name}, ${size}, added to the pantry.`
+    `✓ ${product.name}, ${size}, added to the pantry.`
   );
 
 }
