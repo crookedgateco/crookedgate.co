@@ -135,3 +135,60 @@ const CROOKED_GATE_SIZES = {
   "2 oz": 6,
   "8 oz": 20
 };
+
+
+/* =========================================================
+   EXTRAS (NOT SEASONING BLENDS)
+   ========================================================= */
+
+const CROOKED_GATE_EXTRAS = {
+  "sticker-pack": {
+    id: "sticker-pack",
+    number: "",
+    name: "Kitchen Sticker Pack",
+    size: "12 stickers",
+    price: 8
+  }
+};
+
+
+/* =========================================================
+   DEALS
+   DISPLAY ONLY. THE CHECKOUT WORKER APPLIES THE SAME RULES.
+   ========================================================= */
+
+function getCrookedGateDeals(items) {
+  const count = (filter) =>
+    items
+      .filter(filter)
+      .reduce((sum, item) => sum + item.quantity, 0);
+
+  const deals = [];
+
+  const smallBags =
+    count(item => item.size === "2 oz");
+  const pickThreeSets =
+    Math.floor(smallBags / 3);
+
+  if (pickThreeSets > 0) {
+    deals.push({
+      name: "Pick 3 Deal: any 3 small bags for $15",
+      amount: pickThreeSets * 3
+    });
+  }
+
+  const tacoPairs =
+    Math.min(
+      count(item => item.id === "taco" && item.size === "8 oz"),
+      count(item => item.id === "moms-spaghetti" && item.size === "8 oz")
+    );
+
+  if (tacoPairs > 0) {
+    deals.push({
+      name: "Taco + Spaghetti Night",
+      amount: tacoPairs * 4
+    });
+  }
+
+  return deals;
+}
