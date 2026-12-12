@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>No. 11 Homestead Blend | Crooked Gate Seasonings</title>
+
+  <meta
+    name="description"
+    content="Crooked Gate No. 11 Homestead Blend. Small-batch seasoning blend for meat, potatoes, vegetables, soups and everyday meals. Ships within California."
+  >
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+
+<body>
+
+  <!-- TOP BAR -->
+
+  <div class="topbar">
+    Family Crafted · Small Batch · Simple Ingredients · Big Flavor
+  </div>
+
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <div class="wrap nav">
+
+      <a class="brand" href="/">
+        Crooked Gate
+      </a>
+
+      <nav class="nav-links">
+
+        <a href="/#family-recipes">
+          Seasonings
+        </a>
+
+        <a href="/recipes/">
+          Recipes
+        </a>
+
+        <a href="/#our-story">
+          Our Story
+        </a>
+
+      </nav>
+
+
+      <button
+        class="pantry-button"
+        id="pantryButton"
+        type="button"
+      >
+        The Pantry · <span id="cartCount">0</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main>
+    <!-- PRODUCT HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="label-frame">
+            <img src="/IMG_5964.jpeg" alt="Crooked Gate No. 11 Homestead Blend seasoning label">
+          </div>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow">Family Recipe · No. 11</div>
+          <h1>Homestead Blend</h1>
+          <p>The catch-all. When you don&#x27;t know what to grab, grab No. 11.</p>
+          <div class="buy-box">
+            <span class="choose-label">Choose Your Bag</span>
+            <div class="size-options">
+              <button class="size-button selected" type="button" data-product="homestead-blend" data-size="2 oz">2 OZ · $6</button>
+              <button class="size-button" type="button" data-product="homestead-blend" data-size="8 oz">8 OZ · $20</button>
+            </div>
+            <button class="add-pantry" type="button" data-add-product="homestead-blend">Add No. 11 to Pantry</button>
+          </div>
+          <p class="pantry-note">Ships anywhere in California.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT'S IN IT -->
+    <section class="story">
+      <div class="wrap story-grid">
+        <div>
+          <div class="eyebrow">What's In It</div>
+          <h2>Simple Ingredients. Big Flavor.</h2>
+          <p>Salt, paprika, garlic, onion, pepper, smoke flavor, turmeric, celery seed and citric acid.</p>
+        </div>
+        <div class="story-note">
+          <strong>Good On</strong>
+          <p>Meat, potatoes, vegetables, soups and everyday meals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHAKE IT ON -->
+    <section class="values">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Shake It On</div>
+          <h2>Easy Dinners With No. 11</h2>
+        </div>
+      </div>
+      <div class="wrap value-grid">
+        <article class="value">
+          <h3>Pot roast</h3>
+          <p>Rub it on, potatoes and carrots around it, slow cooker or oven.</p>
+        </article>
+        <article class="value">
+          <h3>Soup night</h3>
+          <p>Stir it into any soup or stew.</p>
+        </article>
+        <article class="value">
+          <h3>Weeknight chicken</h3>
+          <p>Shake it on, pan or oven, call it dinner.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MORE BLENDS -->
+    <section class="homepage-feature dark-feature">
+      <div class="wrap feature-grid">
+        <div class="feature-number">No.11</div>
+        <div class="feature-copy">
+          <div class="eyebrow light-eyebrow">Pick Another Number</div>
+          <h2>Stock the Whole Pantry.</h2>
+          <p>Every bag is 2 oz for $6 or 8 oz for $20. Small batch, family crafted, ships anywhere in California.</p>
+          <a class="button light-button" href="/#family-recipes">See All the Blends</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <strong>
+      Every Family Recipe Has to Start Somewhere.
+    </strong>
+
+    <span>
+      Crooked Gate Seasonings · Family Crafted · Small Batch
+    </span>
+
+  </footer>
+
+
+
+  <!-- PANTRY -->
+
+  <div
+    class="pantry-overlay"
+    id="pantryOverlay"
+  ></div>
+
+
+  <aside
+    class="pantry-drawer"
+    id="pantryDrawer"
+    aria-hidden="true"
+  >
+
+    <div class="pantry-header">
+
+      <div class="eyebrow">
+        Crooked Gate
+      </div>
+
+      <h2>
+        Your Pantry
+      </h2>
+
+      <p
+        class="pantry-message"
+        id="pantryMessage"
+      >
+        The pantry's empty.
+      </p>
+
+
+      <button
+        class="close-pantry"
+        id="closePantryButton"
+        type="button"
+        aria-label="Close pantry"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <div
+      class="pantry-items"
+      id="pantryItems"
+    ></div>
+
+
+    <div class="pantry-footer">
+
+      <div class="pantry-total">
+
+        <span>
+          Subtotal
+        </span>
+
+        <strong id="pantryTotal">
+          $0.00
+        </strong>
+
+      </div>
+
+
+      <button
+        class="checkout-button"
+        id="checkoutButton"
+        type="button"
+      >
+        Head to Checkout →
+      </button>
+
+
+      <button
+        class="keep-shopping"
+        id="keepShoppingButton"
+        type="button"
+      >
+        Keep Stocking the Pantry
+      </button>
+
+
+      <p class="pantry-note">
+        California shipping only. Secure checkout powered by Square.
+      </p>
+
+    </div>
+
+  </aside>
+
+
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- CROOKED GATE JAVASCRIPT MODULES -->
+
+  <script src="/js/products.js"></script>
+  <script src="/js/pantry.js"></script>
+  <script src="/js/product-grid.js?v=3"></script>
+  <script src="/js/checkout.js"></script>
+  <script src="/js/order-success.js"></script>
+  <script src="/js/site.js"></script>
+
+</body>
+
+</html>
+
