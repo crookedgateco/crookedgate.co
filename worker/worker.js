@@ -131,14 +131,6 @@ const PRODUCTS = {
     ounces: { "2 oz": 2, "8 oz": 8 }
   },
 
-  "garlic-salt": {
-    catalogObjectIds: {
-      "2 oz": "YAFNMUGYOKUKGGVUDMYEWHLT",
-      "8 oz": "MJ34RXSYNA2Q3MBNAR3IMWQJ"
-    },
-    ounces: { "2 oz": 2, "8 oz": 8 }
-  },
-
   "homestead-blend": {
     catalogObjectIds: {
       "2 oz": "UI5LHCHDFDIVLOTZQYSP3YHV",
