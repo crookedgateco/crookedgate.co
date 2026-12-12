@@ -1612,3 +1612,67 @@ h3 {
 
 
 }
+
+
+/* =========================================================
+   BUTTONS MUST LOOK CLICKABLE
+   Rule: every button is a solid filled block. No outline-only
+   buttons that blend into the cream page.
+   ========================================================= */
+
+.button,
+.add-pantry,
+.size-button,
+.checkout-button,
+.pantry-button {
+  cursor: pointer;
+  border-width: 2px;
+  box-shadow: 0 2px 0 rgba(23, 20, 15, .35);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+
+.button:active,
+.add-pantry:active,
+.size-button:active,
+.checkout-button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Add to Pantry / Add Sticker Pack: solid dark, cream text */
+.add-pantry {
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 10px;
+}
+.add-pantry:hover { background: #3a3228; }
+.add-pantry.added { background: #3d5a2a; border-color: #3d5a2a; color: var(--cream); }
+
+/* Secondary buttons: filled tan block instead of see-through */
+.secondary-button {
+  background: var(--cream-dark);
+  color: var(--ink);
+}
+.secondary-button:hover { background: #dccbb0; }
+
+/* Size choice: unselected is a filled tan chip, selected is dark */
+.size-button { background: var(--cream-dark); color: var(--ink); }
+.size-button.selected { background: var(--ink); color: var(--cream); }
+
+/* Text links that act like buttons: bolder underline */
+.view-product,
+.keep-shopping {
+  cursor: pointer;
+  border-bottom: 2px solid var(--ink);
+}
+.keep-shopping { width: auto; display: block; margin: 6px auto 0; padding: 12px 4px 4px; border-top: 0; border-left: 0; border-right: 0; }
+
+/* Sticker pack preview photo */
+.sticker-pack-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--cream);
+  margin: 4px 0 14px;
+  border: 1px solid var(--line);
+}
