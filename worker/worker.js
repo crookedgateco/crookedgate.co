@@ -53,6 +53,12 @@ function calculateDeals(items) {
 
 
 const PRODUCTS = {
+  "dads-season-all": {
+    adHocName: "Dad's Season All",
+    adHocAmounts: { "2 oz": 600, "8 oz": 2000 },
+    ounces: { "2 oz": 2, "8 oz": 8 }
+  },
+
   ranch: {
     catalogObjectIds: {
       "2 oz": "HMVKA6RPGJKGJKVMNUE6TNMV",
@@ -284,6 +290,30 @@ function buildLineItems(items) {
       throw new Error(
         "One of the item quantities is invalid."
       );
+    }
+
+
+    if (product.adHocName) {
+      lineItems.push({
+        name:
+          product.adHocName + " (" + size + ")",
+
+        quantity:
+          String(quantity),
+
+        base_price_money: {
+          amount:
+            product.adHocAmounts[size],
+          currency:
+            "USD"
+        }
+      });
+
+      productOunces +=
+        product.ounces[size] *
+        quantity;
+
+      continue;
     }
 
 
