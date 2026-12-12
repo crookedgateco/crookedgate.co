@@ -1676,3 +1676,39 @@ h3 {
   margin: 4px 0 14px;
   border: 1px solid var(--line);
 }
+
+
+/* Value callouts: show what each bag size is worth, on every page */
+.size-button {
+  padding: 8px 6px;
+  line-height: 1.25;
+}
+.size-button::after {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: none;
+  opacity: .9;
+}
+.size-button[data-size="2 oz"]::after { content: "2x a store packet · ~4 meals"; }
+.size-button[data-size="8 oz"]::after { content: "Bulk bag · ~16 meals"; }
+.size-options::after {
+  content: "Store packets are about 1 oz. Ours start at double.";
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  text-align: center;
+}
+.hero-value {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--red, #c8452b);
+  background: var(--cream-dark);
+  color: var(--ink);
+  font-weight: 700;
+}
