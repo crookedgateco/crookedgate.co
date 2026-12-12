@@ -1,3 +1,57 @@
+const EXTRAS = {
+  "sticker-pack": {
+    name: "Kitchen Sticker Pack (12 stickers)",
+    size: "12 stickers",
+    amount: 800,
+    ounces: 1
+  }
+};
+
+
+/*
+  DEALS
+  Same rules as getCrookedGateDeals() in js/products.js.
+  Amounts are in cents.
+*/
+function calculateDeals(items) {
+  const count = (filter) =>
+    items
+      .filter(filter)
+      .reduce((sum, item) => sum + Number(item.quantity), 0);
+
+  const discounts = [];
+
+  const pickThreeSets =
+    Math.floor(count(item => item.size === "2 oz") / 3);
+
+  if (pickThreeSets > 0) {
+    discounts.push({
+      name: "Pick 3 Deal",
+      type: "FIXED_AMOUNT",
+      amount_money: { amount: pickThreeSets * 300, currency: "USD" },
+      scope: "ORDER"
+    });
+  }
+
+  const tacoPairs =
+    Math.min(
+      count(item => item.id === "taco" && item.size === "8 oz"),
+      count(item => item.id === "moms-spaghetti" && item.size === "8 oz")
+    );
+
+  if (tacoPairs > 0) {
+    discounts.push({
+      name: "Taco + Spaghetti Night",
+      type: "FIXED_AMOUNT",
+      amount_money: { amount: tacoPairs * 400, currency: "USD" },
+      scope: "ORDER"
+    });
+  }
+
+  return discounts;
+}
+
+
 const PRODUCTS = {
   ranch: {
     catalogObjectIds: {
@@ -155,6 +209,47 @@ function buildLineItems(items) {
   let productOunces = 0;
 
   for (const item of items) {
+    const extra =
+      EXTRAS[item.id];
+
+    if (extra) {
+      const extraQuantity =
+        Number(item.quantity);
+
+      if (
+        item.size !== extra.size ||
+        !Number.isInteger(extraQuantity) ||
+        extraQuantity < 1 ||
+        extraQuantity > 50
+      ) {
+        throw new Error(
+          "One of the item quantities is invalid."
+        );
+      }
+
+      lineItems.push({
+        name:
+          extra.name,
+
+        quantity:
+          String(extraQuantity),
+
+        base_price_money: {
+          amount:
+            extra.amount,
+          currency:
+            "USD"
+        }
+      });
+
+      productOunces +=
+        extra.ounces *
+        extraQuantity;
+
+      continue;
+    }
+
+
     const product =
       PRODUCTS[item.id];
 
@@ -298,6 +393,17 @@ async function createCheckout(request, env) {
   };
 
 
+  const discounts =
+    calculateDeals(
+      body.items
+    );
+
+  if (discounts.length > 0) {
+    order.discounts =
+      discounts;
+  }
+
+
   /*
     SHIPPING
 
@@ -424,8 +530,8 @@ async function createCheckout(request, env) {
 
     payment_note:
       fulfillment === "pickup"
-        ? "LOCAL PICKUP - LINCOLN, CA"
-        : "CROOKED GATE WEBSITE ORDER - CALIFORNIA SHIPPING"
+        ? "LOCAL PICKUP - LINCOLN, CA - ADD 1 FREE STICKER"
+        : "CROOKED GATE WEBSITE ORDER - CALIFORNIA SHIPPING - ADD 1 FREE STICKER"
   };
 
 
