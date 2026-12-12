@@ -27,6 +27,13 @@ try {
 }
 
 
+/* Retired blends: drop them from any saved pantry. */
+cart = cart.filter(
+  (item) => item && item.id !== "garlic-salt"
+);
+
+
+
 /* =========================================================
    FULFILLMENT METHOD
    ========================================================= */
