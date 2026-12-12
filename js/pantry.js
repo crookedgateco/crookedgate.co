@@ -244,6 +244,32 @@ function addProductToPantry(
   size
 ) {
 
+  const extra =
+    CROOKED_GATE_EXTRAS[productId];
+
+  if (extra) {
+    const existingExtra =
+      cart.find(
+        item =>
+          item.id === extra.id
+      );
+
+    if (existingExtra) {
+      existingExtra.quantity += 1;
+    } else {
+      cart.push({
+        ...extra,
+        quantity: 1
+      });
+    }
+
+    saveCart();
+    renderPantry();
+    bumpPantryButton();
+
+    return extra;
+  }
+
   const product =
     CROOKED_GATE_PRODUCTS.find(
       item =>
@@ -639,7 +665,7 @@ function renderPantry() {
                 <div>
 
                   <div class="pantry-item-number">
-                    No. ${item.number}
+                    ${item.number ? `No. ${item.number}` : "Extra"}
                   </div>
 
                   <h3>
@@ -711,9 +737,45 @@ function renderPantry() {
           .join("");
 
 
+      const dealsHtml =
+        getCrookedGateDeals(cart)
+          .map(
+            deal => `
+            <div class="pantry-item">
+              <div class="pantry-item-top">
+                <div>
+                  <div class="pantry-item-number">
+                    Deal
+                  </div>
+                  <h3>
+                    ${deal.name}
+                  </h3>
+                </div>
+                <div class="pantry-item-price">
+                  −$${deal.amount.toFixed(2)}
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+      const stickerHtml = `
+        <div class="pantry-item">
+          <div class="pantry-item-number">
+            On Us
+          </div>
+          <h3>
+            Free kitchen sticker in every order
+          </h3>
+        </div>
+      `;
+
       pantryItems.innerHTML =
         getFulfillmentHtml() +
-        itemsHtml;
+        itemsHtml +
+        dealsHtml +
+        stickerHtml;
 
     }
 
@@ -730,7 +792,13 @@ function renderPantry() {
 
       0
 
-    );
+    ) -
+    getCrookedGateDeals(cart)
+      .reduce(
+        (sum, deal) =>
+          sum + deal.amount,
+        0
+      );
 
 
   if (pantryTotal) {
