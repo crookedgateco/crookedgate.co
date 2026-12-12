@@ -101,16 +101,6 @@ const CROOKED_GATE_PRODUCTS = [
   },
 
   {
-    id: "garlic-salt",
-    number: "10",
-    name: "Garlic Salt",
-    image: "/IMG_5965.jpeg",
-    url: "/seasonings/garlic-salt/",
-    description:
-      "Good on potatoes, vegetables, eggs, chicken and everyday cooking."
-  },
-
-  {
     id: "homestead-blend",
     number: "11",
     name: "Homestead Blend",
