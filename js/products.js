@@ -118,6 +118,16 @@ const CROOKED_GATE_PRODUCTS = [
     url: "/seasonings/homestead-blend/",
     description:
       "Good on meat, potatoes, vegetables, soups and everyday meals."
+  },
+
+  {
+    id: "dads-season-all",
+    number: "14",
+    name: "Dad's Season All",
+    image: "/IMG_DADS14.jpeg",
+    url: "/seasonings/dads-season-all/",
+    description:
+      "Goes on whatever, when you want a little kick."
   }
 
 ];
