@@ -276,5 +276,19 @@ handleOrderCompleteReturn();
 
 document.querySelectorAll(".topbar").forEach(bar => {
   bar.textContent =
-    "2 oz bag = 2 store packets · 8 oz bulk bag ≈ 16 meals · Any 3 small bags $15 · Ships in California";
+    "Small batch · Real herbs & spices · Family recipes · Ships anywhere in California";
 });
+
+
+/* =========================================================
+   VISITOR TRACKING: Cloudflare Web Analytics (no cookies)
+   ========================================================= */
+
+(function () {
+  if (document.querySelector("script[data-cf-beacon]")) return;
+  const beacon = document.createElement("script");
+  beacon.defer = true;
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute("data-cf-beacon", '{"token": "128f69955d784ac29ba7586223287f86"}');
+  document.head.appendChild(beacon);
+})();
