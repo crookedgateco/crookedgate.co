@@ -69,7 +69,7 @@ function renderProductGrid() {
                   >
                   <img
                     class="label-inset"
-                    src="${product.image}"
+                    src="/img/t/label-${product.id}.jpg"
                     alt="Crooked Gate ${product.name} label"
                     loading="lazy"
                   >
