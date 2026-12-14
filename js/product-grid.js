@@ -60,6 +60,21 @@ function renderProductGrid() {
                 href="${product.url}"
               >
 
+                ${product.photo ? `
+                <div class="food-frame">
+                  <img
+                    src="${product.photo}"
+                    alt="Dinner made with Crooked Gate ${product.name}"
+                    loading="lazy"
+                  >
+                  <img
+                    class="label-inset"
+                    src="${product.image}"
+                    alt="Crooked Gate ${product.name} label"
+                    loading="lazy"
+                  >
+                </div>
+                ` : `
                 <div class="label-frame">
 
                   <img
@@ -68,6 +83,7 @@ function renderProductGrid() {
                   >
 
                 </div>
+                `}
 
               </a>
 
@@ -124,7 +140,7 @@ function renderProductGrid() {
 
         return `
 
-          <article class="product-card">
+          <article class="product-card" id="p-${product.id}">
 
             ${productImage}
 
@@ -317,3 +333,23 @@ function handleProductAdd(button) {
   );
 
 }
+
+
+/* =========================================================
+   BLEND STRIP: every blend named up top, tap to jump to it
+   ========================================================= */
+
+function renderBlendStrip() {
+  const strip = document.getElementById("blendStrip");
+  if (!strip) return;
+  strip.innerHTML = CROOKED_GATE_PRODUCTS
+    .filter(p => p.id !== "sticker-pack")
+    .map(p => `
+      <a class="blend-chip" href="#p-${p.id}">
+        <img src="${p.image}" alt="" loading="lazy">
+        <span>${p.name}</span>
+      </a>`)
+    .join("");
+}
+
+renderBlendStrip();
