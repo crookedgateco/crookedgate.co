@@ -346,7 +346,6 @@ function renderBlendStrip() {
     .filter(p => p.id !== "sticker-pack")
     .map(p => `
       <a class="blend-chip" href="#p-${p.id}">
-        <img src="${p.image}" alt="" loading="lazy">
         <span>${p.name}</span>
       </a>`)
     .join("");
