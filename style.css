@@ -1742,3 +1742,8 @@ h3 {
 .spread-cta { display: block; width: max-content; margin: 22px auto 0; }
 #shop { padding-top: 36px; }
 .food-spread .spread-cta { background: var(--red, #c8452b); border-color: var(--red, #c8452b); color: #fff; }
+
+/* Blend strip as quick text buttons */
+.blend-strip { gap: 8px; padding: 4px 2px 10px; }
+.blend-chip { width: auto; flex-direction: row; padding: 10px 14px; border: 2px solid var(--ink); background: var(--cream, #f1e8da); white-space: nowrap; font-size: 12px; }
+.blend-chip:hover { background: var(--ink); color: var(--cream, #f1e8da); }
