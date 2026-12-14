@@ -12,7 +12,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "ranch",
-    photo: "/P08%20Dec16%205pm%20a.jpg",
+    photo: "/img/t/card-ranch.jpg",
     number: "01",
     name: "Ranch",
     image: "/IMG_5974.jpeg",
@@ -23,7 +23,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "poultry-rub",
-    photo: "/P03%20Dec14%2011am%20b.jpg",
+    photo: "/img/t/card-poultry-rub.jpg",
     number: "02",
     name: "Poultry Rub",
     image: "/IMG_5973.jpeg",
@@ -34,7 +34,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "butchers-blend",
-    photo: "/P06%20Dec15%205pm%20a.jpg",
+    photo: "/img/t/card-butchers-blend.jpg",
     number: "03",
     name: "Butcher's Blend",
     image: "/IMG_5972.jpeg",
@@ -45,7 +45,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "smokehouse-rub",
-    photo: "/P14%20Dec19%205pm%20c.jpg",
+    photo: "/img/t/card-smokehouse-rub.jpg",
     number: "04",
     name: "Smokehouse Rub",
     image: "/IMG_5971.jpeg",
@@ -56,7 +56,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "bbq-rub",
-    photo: "/P10%20Dec17%205pm%20b.jpg",
+    photo: "/img/t/card-bbq-rub.jpg",
     number: "05",
     name: "BBQ Rub",
     image: "/IMG_5970.jpeg",
@@ -67,7 +67,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "taco",
-    photo: "/img/food-taco.jpg",
+    photo: "/img/t/card-taco.jpg",
     number: "06",
     name: "Taco",
     image: "/IMG_5969.jpeg",
@@ -78,7 +78,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "fajitas",
-    photo: "/P14%20Dec19%205pm%20a.jpg",
+    photo: "/img/t/card-fajitas.jpg",
     number: "07",
     name: "Fajitas",
     image: "/IMG_5968.jpeg",
@@ -89,7 +89,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "moms-spaghetti",
-    photo: "/img/food-moms-spaghetti.jpg",
+    photo: "/img/t/card-moms-spaghetti.jpg",
     number: "08",
     name: "Mom's Spaghetti",
     image: "/IMG_5967.jpeg",
@@ -100,7 +100,7 @@ const CROOKED_GATE_PRODUCTS = [
 
   {
     id: "italian-seasoning",
-    photo: "/P13%20Dec19%2011am%20a.jpg",
+    photo: "/img/t/card-italian-seasoning.jpg",
     number: "09",
     name: "Italian Seasoning",
     image: "/IMG_5966.jpeg",
