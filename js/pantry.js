@@ -445,7 +445,7 @@ function getFulfillmentHtml() {
             </span>
 
             <span class="cg-fulfillment-description">
-              California shipping only. Shipping is based on order weight.
+              California shipping only. $5 flat shipping, free on orders $30+.
             </span>
 
           </span>
