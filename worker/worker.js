@@ -209,18 +209,9 @@ function merchandiseCents(items, discounts) {
 
 
 function calculateShipping(productOunces, merchandise) {
-  const shippingWeight =
-    productOunces + 3;
-
-  if (shippingWeight <= 80) {
-    return merchandise >= FREE_SHIPPING_MIN
-      ? 0
-      : FLAT_SHIPPING;
-  }
-
-  throw new Error(
-    "Orders over 5 lb cannot currently be shipped through online checkout."
-  );
+  return merchandise >= FREE_SHIPPING_MIN
+    ? 0
+    : FLAT_SHIPPING;
 }
 
 
@@ -457,7 +448,13 @@ async function createCheckout(request, env) {
     The customer sees the California-only notice
     on Crooked Gate, then Square collects the
     shipping address during secure checkout.
+
+    Shipping is sent to Square as the checkout's
+    shipping fee so customers see "California
+    Shipping" (or Free) at checkout.
   */
+
+  let shippingFee = 0;
 
   if (
     fulfillment === "shipping"
@@ -483,26 +480,8 @@ async function createCheckout(request, env) {
     }
 
 
-    if (shippingAmount > 0) order.service_charges = [
-      {
-        name:
-          "Shipping",
-
-        calculation_phase:
-          "SUBTOTAL_PHASE",
-
-        amount_money: {
-          amount:
-            shippingAmount,
-
-          currency:
-            "USD"
-        },
-
-        taxable:
-          true
-      }
-    ];
+    shippingFee =
+      shippingAmount;
   }
 
 
@@ -570,7 +549,23 @@ async function createCheckout(request, env) {
         "https://crookedgate.co/?order=complete",
 
       ask_for_shipping_address:
-        fulfillment === "shipping"
+        fulfillment === "shipping",
+
+      ...(shippingFee > 0
+        ? {
+            shipping_fee: {
+              name:
+                "California Shipping",
+
+              charge: {
+                amount:
+                  shippingFee,
+                currency:
+                  "USD"
+              }
+            }
+          }
+        : {})
     },
 
     payment_note:
