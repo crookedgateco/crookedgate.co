@@ -176,24 +176,46 @@ function jsonResponse(request, body, status = 200) {
 }
 
 
-function calculateShipping(productOunces) {
+/*
+  SHIPPING
+  Flat $5 California shipping.
+  Free on orders of $30 or more (after deal discounts).
+  Amounts are in cents.
+*/
+const FLAT_SHIPPING = 500;
+const FREE_SHIPPING_MIN = 3000;
+
+
+function merchandiseCents(items, discounts) {
+  let total = 0;
+
+  for (const item of items) {
+    const quantity =
+      Number(item.quantity) || 0;
+
+    if (EXTRAS[item.id]) {
+      total += EXTRAS[item.id].amount * quantity;
+    } else {
+      total += (item.size === "8 oz" ? 2000 : 600) * quantity;
+    }
+  }
+
+  for (const discount of discounts) {
+    total -= discount.amount_money.amount;
+  }
+
+  return total;
+}
+
+
+function calculateShipping(productOunces, merchandise) {
   const shippingWeight =
     productOunces + 3;
 
-  if (shippingWeight <= 16) {
-    return 850;
-  }
-
-  if (shippingWeight <= 32) {
-    return 1250;
-  }
-
-  if (shippingWeight <= 48) {
-    return 1550;
-  }
-
   if (shippingWeight <= 80) {
-    return 2050;
+    return merchandise >= FREE_SHIPPING_MIN
+      ? 0
+      : FLAT_SHIPPING;
   }
 
   throw new Error(
@@ -446,7 +468,8 @@ async function createCheckout(request, env) {
     try {
       shippingAmount =
         calculateShipping(
-          built.productOunces
+          built.productOunces,
+          merchandiseCents(body.items, discounts)
         );
     } catch (error) {
       return jsonResponse(
@@ -460,7 +483,7 @@ async function createCheckout(request, env) {
     }
 
 
-    order.service_charges = [
+    if (shippingAmount > 0) order.service_charges = [
       {
         name:
           "Shipping",
