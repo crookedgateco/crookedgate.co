@@ -1747,3 +1747,19 @@ h3 {
 .blend-strip { gap: 8px; padding: 4px 2px 10px; }
 .blend-chip { width: auto; flex-direction: row; padding: 10px 14px; border: 2px solid var(--ink); background: var(--cream, #f1e8da); white-space: nowrap; font-size: 12px; }
 .blend-chip:hover { background: var(--ink); color: var(--cream, #f1e8da); }
+
+/* ===== Homepage flip: lineup first, label-led cards ===== */
+.lineup-hero { padding-top: 28px; padding-bottom: 12px; }
+.lineup-hero h1 { font-size: clamp(30px, 7vw, 52px); line-height: 1.02; margin: 6px 0 10px; }
+.lineup { display: flex; justify-content: center; align-items: flex-end; margin: 18px auto 6px; max-width: 640px; text-decoration: none; }
+.lineup img { width: 22%; height: auto; margin: 0 -2.5%; border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.18); background: #fff; }
+.lineup img:nth-child(1), .lineup img:nth-child(5) { transform: rotate(-4deg) translateY(10px); }
+.lineup img:nth-child(5) { transform: rotate(4deg) translateY(10px); }
+.lineup img:nth-child(2) { transform: rotate(-2deg) translateY(4px); }
+.lineup img:nth-child(4) { transform: rotate(2deg) translateY(4px); }
+.lineup img:nth-child(3) { position: relative; z-index: 2; width: 25%; }
+.lineup-cta { text-align: center; margin: 18px 0 6px; }
+#shop { padding-top: 18px; }
+.label-hero { position: relative; background: var(--cream-dark, #efe6d6); display: flex; justify-content: center; align-items: center; padding: 18px 0; }
+.label-hero .label-main { width: 62%; height: auto; box-shadow: 0 8px 18px rgba(0,0,0,.15); border-radius: 4px; }
+.label-hero .food-thumb { position: absolute; right: 10px; bottom: 10px; width: 30%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
