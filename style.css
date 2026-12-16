@@ -1692,8 +1692,8 @@ h3 {
   text-transform: none;
   opacity: .9;
 }
-.size-button[data-size="2 oz"]::after { content: "Try it · 2x a store packet"; }
-.size-button[data-size="8 oz"]::after { content: "Bulk bag · about 16 meals"; }
+.size-button[data-size="2 oz"]::after { content: "Kitchen size"; }
+.size-button[data-size="8 oz"]::after { content: "Pantry size"; }
 .size-options::after {
   content: "Mixed by hand in small batches from real herbs and spices.";
   grid-column: 1 / -1;
