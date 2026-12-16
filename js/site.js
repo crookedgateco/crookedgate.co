@@ -292,3 +292,89 @@ document.querySelectorAll(".topbar").forEach(bar => {
   beacon.setAttribute("data-cf-beacon", '{"token": "128f69955d784ac29ba7586223287f86"}');
   document.head.appendChild(beacon);
 })();
+
+/* =========================================================
+   META PIXEL (Crooked Gate Website dataset)
+   PageView everywhere, ViewContent on blend pages,
+   AddToCart, InitiateCheckout, Purchase on return.
+   ========================================================= */
+
+(function () {
+  const PIXEL_ID = "1498427605759638";
+
+  if (window.fbq) return;
+
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0";
+    n.queue = []; t = b.createElement(e); t.async = !0;
+    t.src = v; s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
+
+  // Blend pages: /seasonings/<id>/
+  const blend = (location.pathname.match(/^\/seasonings\/([a-z0-9-]+)\/?$/) || [])[1];
+  if (blend) {
+    fbq("track", "ViewContent", {
+      content_ids: [blend],
+      content_type: "product"
+    });
+  }
+
+  // Add to pantry
+  if (typeof addProductToPantry === "function") {
+    const originalAdd = addProductToPantry;
+    addProductToPantry = function (productId, size) {
+      const result = originalAdd.apply(this, arguments);
+      try {
+        const price =
+          (typeof CROOKED_GATE_SIZES !== "undefined" && CROOKED_GATE_SIZES[size]) || undefined;
+        fbq("track", "AddToCart", {
+          content_ids: [productId],
+          content_type: "product",
+          value: price,
+          currency: "USD"
+        });
+      } catch (e) {}
+      return result;
+    };
+  }
+
+  function cartValue() {
+    try {
+      return cart.reduce(
+        (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+        0
+      );
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  // Head to checkout
+  document.addEventListener("click", event => {
+    if (!event.target.closest || !event.target.closest("#checkoutButton")) return;
+    const value = cartValue();
+    try { sessionStorage.setItem("cgCheckoutValue", String(value)); } catch (e) {}
+    fbq("track", "InitiateCheckout", { value, currency: "USD" });
+  }, true);
+
+  // Back from Square with ?order=complete
+  try {
+    const nav = performance.getEntriesByType("navigation")[0];
+    const firstUrl = nav ? nav.name : location.href;
+    if (/[?&]order=complete\b/.test(firstUrl)) {
+      const value = Number(sessionStorage.getItem("cgCheckoutValue")) || undefined;
+      if (sessionStorage.getItem("cgPurchaseSent") !== firstUrl) {
+        fbq("track", "Purchase", { value, currency: "USD" });
+        sessionStorage.setItem("cgPurchaseSent", firstUrl);
+      }
+      sessionStorage.removeItem("cgCheckoutValue");
+    }
+  } catch (e) {}
+})();
