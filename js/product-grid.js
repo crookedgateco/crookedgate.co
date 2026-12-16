@@ -60,30 +60,22 @@ function renderProductGrid() {
                 href="${product.url}"
               >
 
-                ${product.photo ? `
-                <div class="food-frame">
+                <div class="label-hero">
                   <img
+                    class="label-main"
+                    src="/img/l/${product.id}.jpg"
+                    alt="Crooked Gate ${product.name}"
+                    loading="lazy"
+                  >
+                  ${product.photo ? `
+                  <img
+                    class="food-thumb"
                     src="${product.photo}"
                     alt="Dinner made with Crooked Gate ${product.name}"
                     loading="lazy"
                   >
-                  <img
-                    class="label-inset"
-                    src="/img/t/label-${product.id}.jpg"
-                    alt="Crooked Gate ${product.name} label"
-                    loading="lazy"
-                  >
+                  ` : ""}
                 </div>
-                ` : `
-                <div class="label-frame">
-
-                  <img
-                    src="${product.image}"
-                    alt="Crooked Gate No. ${product.number} ${product.name}"
-                  >
-
-                </div>
-                `}
 
               </a>
 
