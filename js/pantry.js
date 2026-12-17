@@ -1176,3 +1176,51 @@ function confirmCaliforniaShipping() {
   );
 
 }
+
+/* =========================================================
+   STICKY CHECKOUT BAR (shows once something is in the pantry)
+   ========================================================= */
+
+(function () {
+  function cgEnsureBar() {
+    let bar = document.getElementById("cgStickyCart");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.id = "cgStickyCart";
+    bar.className = "cg-sticky-cart";
+    bar.innerHTML =
+      '<span class="cg-sticky-count"></span>' +
+      '<button type="button" class="cg-sticky-btn">Check out →</button>';
+    bar.querySelector("button").addEventListener("click", function () {
+      if (typeof openPantry === "function") openPantry();
+    });
+    document.body.appendChild(bar);
+    return bar;
+  }
+
+  function cgUpdateBar() {
+    const bar = cgEnsureBar();
+    const items = Array.isArray(cart)
+      ? cart.reduce(function (n, i) { return n + (i.quantity || 0); }, 0)
+      : 0;
+    bar.querySelector(".cg-sticky-count").textContent =
+      items === 1 ? "1 item in your pantry" : items + " items in your pantry";
+    bar.classList.toggle("show", items > 0);
+    document.body.classList.toggle("has-sticky-cart", items > 0);
+  }
+
+  if (typeof renderPantry === "function") {
+    const cgOriginalRender = renderPantry;
+    renderPantry = function () {
+      const result = cgOriginalRender.apply(this, arguments);
+      try { cgUpdateBar(); } catch (e) {}
+      return result;
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", cgUpdateBar);
+  } else {
+    cgUpdateBar();
+  }
+})();
